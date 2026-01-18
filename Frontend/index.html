@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 AI Sentiment Analyzer Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <h1>AI Sentiment Analyzer</h1>
+            </div>
+            <p class="subtitle">Powered by Natural Language Processing & Machine Learning</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="section-header">
+                    <i class="fas fa-keyboard"></i>
+                    <h2>Enter Your Text</h2>
+                </div>
+                
+                <div class="input-container">
+                    <textarea id="textInput" placeholder="Type or paste your text here to analyze its sentiment...
+                    
+Example texts you can try:
+- 'I absolutely love this product! It has changed my life for the better.'
+- 'The service was terrible and the staff were very rude.'
+- 'The meeting was scheduled for 2 PM tomorrow.'
+- 'This movie was okay, nothing special but not bad either.'"></textarea>
+                    
+                    <div class="input-stats">
+                        <span id="charCount">Characters: 0</span>
+                        <span id="wordCount">Words: 0</span>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="analyzeBtn" class="btn-primary">
+                            <i class="fas fa-chart-bar"></i> Analyze Sentiment
+                        </button>
+                        <button id="clearBtn" class="btn-secondary">
+                            <i class="fas fa-broom"></i> Clear Text
+                        </button>
+                        <button id="exampleBtn" class="btn-tertiary">
+                            <i class="fas fa-magic"></i> Load Example
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section">
+                <div class="section-header">
+                    <i class="fas fa-chart-pie"></i>
+                    <h2>Analysis Results</h2>
+                </div>
+                
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing sentiment with AI...</p>
+                </div>
+                
+                <div id="result" class="result-container hidden">
+                    <div class="sentiment-display">
+                        <div class="sentiment-header">
+                            <h3>Detected Sentiment:</h3>
+                            <div id="sentimentBadge" class="sentiment-badge">
+                                <span id="sentimentText">Neutral</span>
+                                <i id="sentimentIcon" class="fas fa-meh"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="confidence-meter">
+                            <div class="meter-header">
+                                <span>Confidence Level</span>
+                                <span id="confidenceValue">75%</span>
+                            </div>
+                            <div class="meter-bar">
+                                <div id="confidenceBar" class="meter-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="details-grid">
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-quote-left"></i>
+                            </div>
+                            <div class="detail-content">
+                                <h4>Analyzed Text</h4>
+                                <p id="analyzedText" class="truncated-text">No text analyzed yet</p>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-sliders-h"></i>
+                            </div>
+                            <div class="detail-content">
+                                <h4>Polarity Score</h4>
+                                <div class="polarity-container">
+                                    <div class="polarity-scale">
+                                        <span>Negative</span>
+                                        <span>Neutral</span>
+                                        <span>Positive</span>
+                                    </div>
+                                    <div class="polarity-track">
+                                        <div id="polarityIndicator" class="polarity-indicator"></div>
+                                    </div>
+                                    <p id="polarityValue" class="polarity-value">0.00</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <div class="detail-content">
+                                <h4>Recent Analysis</h4>
+                                <div id="historyList" class="history-list">
+                                    <p class="empty-history">No analysis history yet</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="error" class="error-container hidden">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3 id="errorTitle">Error</h3>
+                    <p id="errorMessage">An error occurred while processing your request.</p>
+                    <button id="retryBtn" class="btn-secondary">Try Again</button>
+                </div>
+            </section>
+
+            <!-- Info Section -->
+            <section class="info-section">
+                <div class="section-header">
+                    <i class="fas fa-info-circle"></i>
+                    <h2>How It Works</h2>
+                </div>
+                
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h3>Text Processing</h3>
+                        <p>The AI breaks down your text into tokens, removes noise, and identifies key phrases to understand context.</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-brain"></i>
+                            </div>
+                        <h3>Sentiment Analysis</h3>
+                        <p>Using Natural Language Processing (NLP), the model evaluates emotional tone and classifies it as Positive, Negative, or Neutral.</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Confidence Scoring</h3>
+                        <p>The system provides a confidence score indicating how certain the AI is about its sentiment classification.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p><i class="fas fa-code"></i> Built with Python Flask, TextBlob NLP, and vanilla JavaScript</p>
+                    <p><i class="fas fa-server"></i> Backend API running on port 5000</p>
+                </div>
+                <div class="api-info">
+                    <h4>API Endpoints:</h4>
+                    <ul>
+                        <li><code>POST /predict</code> - Analyze single text</li>
+                        <li><code>POST /batch_predict</code> - Analyze multiple texts</li>
+                        <li><code>GET /health</code> - Check API status</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>AI Sentiment Analyzer Demo • Made with <i class="fas fa-heart"></i> for learning purposes</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
